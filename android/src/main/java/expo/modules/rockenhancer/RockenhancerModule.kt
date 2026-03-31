@@ -21,8 +21,8 @@ class RockenhancerModule : Module() {
 	AsyncFunction("processPreview") { inputUriOrPath: String, targetWidth: Int, jpegQuality: Int, mode: String, factors: Array<Float> ->
 			val safeTargetWidth = if (targetWidth > 0) targetWidth else 1980
 			val safeQuality = if (jpegQuality in 1..100) jpegQuality else 50
-			val safeMode = if (mode != "") mode else "yxx"
-			val safeFactors = if (factors.isNotEmpty()) factors else arrayOf(1.0f, 1.0f, 1.0f)	// TODO SPlit to 3 lenght array
+			val safeMode = sanitizeMode(mode)
+			val safeFactors = sanitizeFactors(factors.toFloatArray(), safeMode)
 
 			val ctx = appContext.reactContext?.applicationContext
 			?: throw IllegalStateException("React context not available")
@@ -77,10 +77,55 @@ class RockenhancerModule : Module() {
 		targetWidth: Int,
 		jpegQuality: Int,
 		mode: String,
-		factors: Array<Float>
+		factors: FloatArray
 	): Int
 
 	companion object {
+		private fun sanitizeMode(mode: String): String {
+			val normalized = mode.trim().lowercase()
+			return if (normalized == "lxx") "lxx" else "yxx"
+		}
+
+		private fun sanitizeFactors(factors: FloatArray, mode: String): FloatArray {
+			if (mode == "lxx") {
+				return if (factors.size >= 4) {
+					floatArrayOf(factors[0], factors[1], factors[2], factors[3])
+				} else if (factors.size >= 3) {
+					floatArrayOf(factors[0], factors[0], factors[1], factors[2])
+				} else {
+					floatArrayOf(1.0f, 1.0f, 1.0f, 1.0f)
+				}
+			}
+			return if (factors.size >= 3) {
+				floatArrayOf(factors[0], factors[1], factors[2])
+			} else {
+				floatArrayOf(1.0f, 0.8f, 0.4f)
+			}
+		}
+
+		@JvmStatic
+		fun processPreviewNativeSync(
+			inputPath: String,
+			outputPath: String,
+			targetWidth: Int,
+			jpegQuality: Int,
+			mode: String,
+			factors: FloatArray
+		): Int {
+			val safeTargetWidth = if (targetWidth > 0) targetWidth else 1980
+			val safeQuality = if (jpegQuality in 1..100) jpegQuality else 50
+			val safeMode = sanitizeMode(mode)
+			val safeFactors = sanitizeFactors(factors, safeMode)
+			return RockenhancerModule().nativeProcess(
+				inputPath,
+				outputPath,
+				safeTargetWidth,
+				safeQuality,
+				safeMode,
+				safeFactors
+			)
+		}
+
 		init {
 			System.loadLibrary("rockenhancer")
 		}

@@ -15,6 +15,9 @@ dist/
 ios/build/
 android/build/
 android/.cxx/
+android-sample/build
+android-sample/app/build
+
 
 temp/
 trash/

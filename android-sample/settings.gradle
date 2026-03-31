@@ -1,0 +1,20 @@
+pluginManagement {
+  repositories {
+    gradlePluginPortal()
+    google()
+    mavenCentral()
+  }
+}
+
+rootProject.name = 'RockenhancerSample'
+
+// Required so classpath dependencies can resolve from composite builds too.
+includeBuild("../node_modules/expo-modules-core/expo-module-gradle-plugin")
+includeBuild("../node_modules/@react-native/gradle-plugin")
+
+include ':app'
+include ':rockenhancer'
+include ':expo-modules-core'
+
+project(':rockenhancer').projectDir = file('../android')
+project(':expo-modules-core').projectDir = file('../node_modules/expo-modules-core/android')

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="Rockenhancer sample"
+      android:textStyle="bold"
+      android:textSize="20sp" />
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:layout_marginTop="12dp">
+
+      <Button
+        android:id="@+id/btnTakePhoto"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Take photo" />
+
+      <Button
+        android:id="@+id/btnPickGallery"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="8dp"
+        android:text="Pick gallery" />
+    </LinearLayout>
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:layout_marginTop="8dp">
+
+      <Button
+        android:id="@+id/btnProcessYxx"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Process YXX" />
+
+      <Button
+        android:id="@+id/btnProcessLxx"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="8dp"
+        android:text="Process LXX" />
+    </LinearLayout>
+
+    <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="12dp"
+      android:text="Factors (-2.0 to 2.0)"
+      android:textStyle="bold" />
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="8dp"
+      android:orientation="horizontal">
+
+      <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Factor 1" />
+
+      <TextView
+        android:id="@+id/txtFactor1Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="1.0" />
+    </LinearLayout>
+
+    <com.google.android.material.slider.Slider
+      android:id="@+id/sliderFactor1"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:stepSize="0.1"
+      android:value="1.0"
+      android:valueFrom="-2.0"
+      android:valueTo="2.0"
+      app:labelBehavior="gone" />
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="4dp"
+      android:orientation="horizontal">
+
+      <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Factor 2" />
+
+      <TextView
+        android:id="@+id/txtFactor2Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="1.0" />
+    </LinearLayout>
+
+    <com.google.android.material.slider.Slider
+      android:id="@+id/sliderFactor2"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:stepSize="0.1"
+      android:value="1.0"
+      android:valueFrom="-2.0"
+      android:valueTo="2.0"
+      app:labelBehavior="gone" />
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="4dp"
+      android:orientation="horizontal">
+
+      <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Factor 3" />
+
+      <TextView
+        android:id="@+id/txtFactor3Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="1.0" />
+    </LinearLayout>
+
+    <com.google.android.material.slider.Slider
+      android:id="@+id/sliderFactor3"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:stepSize="0.1"
+      android:value="1.0"
+      android:valueFrom="-2.0"
+      android:valueTo="2.0"
+      app:labelBehavior="gone" />
+
+    <Button
+      android:id="@+id/btnSaveResult"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="8dp"
+      android:text="Save result to gallery" />
+
+    <TextView
+      android:id="@+id/txtStatus"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="12dp"
+      android:text="Select an image to start." />
+
+    <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="16dp"
+      android:text="Input preview"
+      android:textStyle="bold" />
+
+    <ImageView
+      android:id="@+id/imgInput"
+      android:layout_width="match_parent"
+      android:layout_height="240dp"
+      android:layout_marginTop="6dp"
+      android:adjustViewBounds="true"
+      android:background="#22000000"
+      android:scaleType="centerCrop" />
+
+    <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="16dp"
+      android:text="Output preview"
+      android:textStyle="bold" />
+
+    <ImageView
+      android:id="@+id/imgOutput"
+      android:layout_width="match_parent"
+      android:layout_height="240dp"
+      android:layout_marginTop="6dp"
+      android:adjustViewBounds="true"
+      android:background="#22000000"
+      android:scaleType="centerCrop" />
+
+  </LinearLayout>
+</ScrollView>

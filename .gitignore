@@ -77,3 +77,7 @@ google-services.json
 GoogleService-Info.plist
 ./package-lock.json
 
+example/node_modules/
+example/.expo/
+example/android/
+example/ios/

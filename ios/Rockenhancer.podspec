@@ -23,6 +23,7 @@ Pod::Spec.new do |s|
   # Swift/Objective-C compatibility
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
+    'CLANG_CXX_LANGUAGE_STANDARD' => 'c++17',
   }
 
   s.source_files = "**/*.{h,m,mm,swift,hpp,cpp}"

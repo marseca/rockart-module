@@ -4,6 +4,8 @@ project(rockenhancer)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../../../../cpp)
+
 add_library(
         rockenhancer
         SHARED
@@ -28,3 +30,6 @@ target_link_libraries(rockenhancer
         ${log-lib}
         ${jnigraphics-lib}
 )
+
+# Android 15+: 16 KB page size alignment
+target_link_options(rockenhancer PRIVATE -Wl,-z,max-page-size=16384)

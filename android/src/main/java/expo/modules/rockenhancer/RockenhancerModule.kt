@@ -18,11 +18,12 @@ class RockenhancerModule : Module() {
 	override fun definition() = ModuleDefinition {
 	Name("Rockenhancer")
 
-	AsyncFunction("processPreview") { inputUriOrPath: String, targetWidth: Int, jpegQuality: Int, mode: String, factors: Array<Float> ->
+	AsyncFunction("processPreview") { inputUriOrPath: String, targetWidth: Int, jpegQuality: Int, mode: String, factors: Array<Float>, scale: Double? ->
 			val safeTargetWidth = if (targetWidth > 0) targetWidth else 1980
 			val safeQuality = if (jpegQuality in 1..100) jpegQuality else 50
 			val safeMode = sanitizeMode(mode)
 			val safeFactors = sanitizeFactors(factors.toFloatArray(), safeMode)
+			val safeScale = sanitizeScale(scale?.toFloat())
 
 			val ctx = appContext.reactContext?.applicationContext
 			?: throw IllegalStateException("React context not available")
@@ -38,7 +39,8 @@ class RockenhancerModule : Module() {
 					safeTargetWidth,
 					safeQuality,
 					safeMode,
-					safeFactors
+					safeFactors,
+					safeScale
 				)
 				if (result != 0) throw IOException("Native processing failed (code=$result)")
 
@@ -77,16 +79,27 @@ class RockenhancerModule : Module() {
 		targetWidth: Int,
 		jpegQuality: Int,
 		mode: String,
-		factors: FloatArray
+		factors: FloatArray,
+		scale: Float
 	): Int
 
 	companion object {
+		private val MODES = setOf("yxx", "lxx", "crgb", "rgb")
+
+		// Escala "s" por defecto de DStretch.
+		private const val DEFAULT_SCALE = 15.0f
+
 		private fun sanitizeMode(mode: String): String {
 			val normalized = mode.trim().lowercase()
-			return if (normalized == "lxx") "lxx" else "yxx"
+			return if (normalized in MODES) normalized else "yxx"
 		}
 
+		private fun sanitizeScale(scale: Float?): Float =
+			if (scale != null && scale.isFinite() && scale > 0f) scale else DEFAULT_SCALE
+
 		private fun sanitizeFactors(factors: FloatArray, mode: String): FloatArray {
+			// CRGB / RGB no usan factores por canal.
+			if (mode == "crgb" || mode == "rgb") return floatArrayOf()
 			if (mode == "lxx") {
 				return if (factors.size >= 4) {
 					floatArrayOf(factors[0], factors[1], factors[2], factors[3])
@@ -104,13 +117,15 @@ class RockenhancerModule : Module() {
 		}
 
 		@JvmStatic
+		@JvmOverloads
 		fun processPreviewNativeSync(
 			inputPath: String,
 			outputPath: String,
 			targetWidth: Int,
 			jpegQuality: Int,
 			mode: String,
-			factors: FloatArray
+			factors: FloatArray,
+			scale: Float = DEFAULT_SCALE
 		): Int {
 			val safeTargetWidth = if (targetWidth > 0) targetWidth else 1980
 			val safeQuality = if (jpegQuality in 1..100) jpegQuality else 50
@@ -122,7 +137,8 @@ class RockenhancerModule : Module() {
 				safeTargetWidth,
 				safeQuality,
 				safeMode,
-				safeFactors
+				safeFactors,
+				sanitizeScale(scale)
 			)
 		}
 

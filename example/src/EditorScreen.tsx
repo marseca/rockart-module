@@ -407,7 +407,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
 
-  spinnerWrap: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
+  spinnerWrap: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   spinnerBox: {
     backgroundColor: 'rgba(0,0,0,0.65)',
     paddingHorizontal: 24,

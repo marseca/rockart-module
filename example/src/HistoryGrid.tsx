@@ -23,7 +23,7 @@ export default function HistoryGrid(props: {
       columnWrapperStyle={{ gap: GAP }}
       contentContainerStyle={{ gap: GAP, paddingBottom: 12 }}
       ListHeaderComponent={
-        props.items.length > 0 ? <Text style={styles.header}>Recientes</Text> : null
+        props.items.length > 0 ? <Text style={styles.header}>Recientes</Text> : undefined
       }
       ListEmptyComponent={
         <View style={styles.empty}>

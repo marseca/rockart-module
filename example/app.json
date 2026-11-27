@@ -1,53 +1,56 @@
 {
-	"expo": {
-		"name": "RockEnhancer",
-		"slug": "rockenhancer-example",
-		"version": "0.2.0",
-		"scheme": "rockenhancer",
-		"orientation": "portrait",
-		"userInterfaceStyle": "automatic",
-		"newArchEnabled": true,
-		"android": {
-			"package": "com.semarac.rockenhancer.example",
-			"blockedPermissions": [
-				"android.permission.RECORD_AUDIO",
-				"android.permission.READ_MEDIA_VIDEO",
-				"android.permission.READ_MEDIA_AUDIO"
-			]
-		},
-		"plugins": [
-			"expo-dev-client",
-			[
-				"expo-image-picker",
-				{
-					"cameraPermission": "Permite usar la cámara para fotografiar pinturas rupestres.",
-					"photosPermission": "Permite elegir fotos de la galería para procesarlas.",
-					"microphonePermission": false
-				}
-			],
-			[
-				"expo-media-library",
-				{
-					"savePhotosPermission": "Permite guardar el resultado procesado en la galería.",
-					"isAccessMediaLocationEnabled": false,
-					"granularPermissions": ["photo"]
-				}
-			],
-			"expo-font"
-		],
-		"extra": {
-			"eas": {
-				"projectId": "4c1ed19d-5cd9-42f9-922e-9a14a9f91a5d"
-			}
-		},
-		"owner": "marseca",
-		"ios": {
-			"bundleIdentifier": "com.semarac.rockenhancer.example",
-			"supportsTablet": true,
-			"infoPlist": {
-				"ITSAppUsesNonExemptEncryption": false
-			},
-			"appleTeamId": "5U6Y2K9AG3"
-		}
-	}
+  "expo": {
+    "name": "RockEnhancer",
+    "slug": "rockenhancer-example",
+    "version": "0.2.0",
+    "scheme": "rockenhancer",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.semarac.rockenhancer.example",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-dev-client",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Permite usar la cámara para fotografiar pinturas rupestres.",
+          "photosPermission": "Permite elegir fotos de la galería para procesarlas.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "Permite guardar el resultado procesado en la galería.",
+          "isAccessMediaLocationEnabled": false,
+          "granularPermissions": [
+            "photo"
+          ]
+        }
+      ],
+      "expo-font",
+      "expo-image",
+      "./plugins/withVisionCameraWorkletsHeaders"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "4c1ed19d-5cd9-42f9-922e-9a14a9f91a5d"
+      }
+    },
+    "owner": "marseca",
+    "ios": {
+      "bundleIdentifier": "com.semarac.rockenhancer.example",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "appleTeamId": "5U6Y2K9AG3"
+    }
+  }
 }

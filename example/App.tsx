@@ -9,6 +9,7 @@ import Rockenhancer from 'rockenhancer';
 
 import EditorScreen from './src/EditorScreen';
 import HistoryGrid from './src/HistoryGrid';
+import LiveCameraScreen from './src/LiveCameraScreen';
 import { addToHistory, HistoryItem, loadHistory, removeFromHistory } from './src/history';
 import { FILTERS, SCALE } from './src/presets';
 
@@ -43,16 +44,18 @@ export default function App() {
   }, []);
 
   const [photo, setPhoto] = useState<Photo | null>(null);
+  const [live, setLive] = useState(false);
 
-  // Botón "atrás" de Android: del editor vuelve al paso 1 en lugar de salir.
+  // Botón "atrás" de Android: del editor / cámara en vivo vuelve al paso 1 en lugar de salir.
   useEffect(() => {
-    if (!photo) return;
+    if (!photo && !live) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setPhoto(null);
+      setLive(false);
       return true;
     });
     return () => sub.remove();
-  }, [photo]);
+  }, [photo, live]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -65,8 +68,23 @@ export default function App() {
             inputAspect={photo.aspect}
             onBack={() => setPhoto(null)}
           />
+        ) : live ? (
+          <LiveCameraScreen
+            onBack={() => setLive(false)}
+            onCaptured={(p) => {
+              // La foto a resolución completa entra en el histórico y se abre en el editor.
+              let uri = p.uri;
+              try {
+                uri = addToHistory(p.uri, p.aspect).uri;
+              } catch (e) {
+                console.warn('No se pudo guardar en el histórico', e);
+              }
+              setLive(false);
+              setPhoto({ uri, aspect: p.aspect });
+            }}
+          />
         ) : (
-          <PickScreen onPicked={setPhoto} />
+          <PickScreen onPicked={setPhoto} onLive={() => setLive(true)} />
         )}
       </SafeAreaProvider>
     </GestureHandlerRootView>
@@ -75,7 +93,7 @@ export default function App() {
 
 const PADDING = 24;
 
-function PickScreen({ onPicked }: { onPicked: (p: Photo) => void }) {
+function PickScreen({ onPicked, onLive }: { onPicked: (p: Photo) => void; onLive: () => void }) {
   const insets = useSafeAreaInsets();
   const [history, setHistory] = useState<HistoryItem[]>(() => loadHistory());
 
@@ -131,6 +149,7 @@ function PickScreen({ onPicked }: { onPicked: (p: Photo) => void }) {
         />
       </View>
       <View style={styles.actions}>
+        <BigButton icon="aperture-outline" label="Cámara en vivo" onPress={onLive} />
         <BigButton icon="camera-outline" label="Tomar foto" onPress={takePhoto} />
         <BigButton icon="images-outline" label="Elegir de la galería" onPress={pickFromGallery} />
       </View>
